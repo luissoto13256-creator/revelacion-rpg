@@ -1560,3 +1560,212 @@ html, body {
   .battle-log-strip { padding: 4px 10px; min-height: 28px; font-size: 0.88rem; }
   .bcmd-btn { padding: 7px 4px; font-size: 0.68rem; }
 }
+
+/* =====================================================================
+   WATERCOLOR & CLASSICAL BOOK / HEBREW-LATIN TYPOGRAPHY OVERRIDES
+   Organic, painted, non-square UI across every element of the game.
+   ===================================================================== */
+:root {
+  --font-display: 'Frank Ruhl Libre', 'Cinzel', Georgia, serif;
+  --font-body: 'Cormorant Garamond', 'Frank Ruhl Libre', Georgia, serif;
+  --font-pixel: 'Frank Ruhl Libre', Georgia, serif;
+}
+
+/* Soften Title Screen & Boot Cross-fade */
+#boot-splash {
+  background: #14110f;
+}
+#title-screen:not(.active) {
+  visibility: hidden;
+}
+
+/* Classic epistolary / manuscript typography */
+.title-main {
+  font-family: 'Cinzel', 'Frank Ruhl Libre', Georgia, serif;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+}
+.title-eyebrow,
+.splash-kicker,
+.hud-act-tag,
+.modal-kicker,
+.battle-badge,
+.battle-turn-info,
+.vn-chip-btn,
+.toast-kicker,
+.ast-source,
+.stat-row,
+.sub-item-meta,
+.prompt-key,
+.rotate-hint {
+  font-family: 'Frank Ruhl Libre', Georgia, serif;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
+/* Organic painted watercolor buttons (NO sharp square corners) */
+.btn,
+.bcmd-btn,
+.sub-item-btn,
+.travel-btn,
+.vn-choice-btn,
+.hud-icon-btn,
+.modal-close {
+  border-radius: 22px 14px 20px 16px / 16px 22px 14px 20px;
+  border-width: 1.5px;
+  border-color: rgba(217, 155, 67, 0.55);
+  box-shadow:
+    0 6px 20px rgba(8, 6, 5, 0.34),
+    inset 0 1px 10px rgba(255, 240, 200, 0.18);
+}
+
+.btn-primary {
+  background:
+    radial-gradient(circle at 24% 26%, rgba(255, 232, 174, 0.55), transparent 56%),
+    linear-gradient(155deg, #de9f48 0%, #c07b2e 58%, #9e5f23 100%);
+  color: #1f140c;
+  border-radius: 28px 18px 26px 20px / 18px 26px 16px 24px;
+}
+
+.btn-secondary {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 250, 238, 0.8), transparent 58%),
+    linear-gradient(160deg, #f5ead4 0%, #e5d2af 100%);
+  border-radius: 20px 28px 18px 26px / 22px 16px 24px 18px;
+}
+
+.btn-ghost {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(240, 208, 152, 0.16), transparent 60%),
+    rgba(28, 22, 18, 0.62);
+  border-radius: 26px 16px 24px 18px / 18px 24px 18px 22px;
+}
+
+/* Organic HUD location wash & minimap frame */
+.hud-location {
+  background:
+    radial-gradient(circle at 14% 20%, rgba(235, 190, 118, 0.22), transparent 55%),
+    radial-gradient(circle at 86% 80%, rgba(92, 118, 134, 0.2), transparent 55%),
+    rgba(24, 19, 16, 0.78);
+  border-radius: 22px 30px 20px 28px / 18px 24px 22px 16px;
+  border: 1.5px solid rgba(217, 155, 67, 0.48);
+  padding: 9px 16px;
+}
+
+.hud-act-tag {
+  border-radius: 14px 8px 12px 10px / 10px 12px 8px 12px;
+  font-size: 0.72rem;
+  padding: 2px 9px;
+}
+
+.minimap-wrap {
+  border-radius: 20px 14px 22px 16px / 16px 22px 14px 20px;
+  border: 2px solid rgba(217, 155, 67, 0.52);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+}
+
+#minimap-canvas {
+  border-radius: 18px 12px 20px 14px / 14px 20px 12px 18px;
+}
+
+/* Watercolor D-Pad & Action Buttons */
+.dpad-btn {
+  border-radius: 44% 56% 48% 52% / 50% 44% 56% 50%;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(248, 224, 178, 0.22), transparent 62%),
+    rgba(28, 22, 18, 0.58);
+  border: 1.5px solid rgba(240, 212, 156, 0.42);
+}
+
+.action-btn {
+  border-radius: 48% 52% 46% 54% / 52% 48% 52% 48%;
+}
+
+/* Organic Watercolor Visual Novel Dialogue & Portraits */
+.vn-portrait-frame {
+  border-radius: 46% 54% 40% 60% / 44% 48% 36% 40%;
+  border: 2.5px solid rgba(226, 176, 98, 0.76);
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 248, 232, 0.96), rgba(235, 216, 184, 0.92));
+  box-shadow:
+    0 14px 36px rgba(8, 6, 4, 0.55),
+    0 0 0 5px rgba(244, 224, 184, 0.16);
+}
+
+.vn-box {
+  border-radius: 30px 42px 28px 38px / 24px 18px 28px 22px;
+  border: 2px solid rgba(164, 118, 56, 0.76);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 251, 240, 0.85), transparent 52%),
+    radial-gradient(circle at 86% 84%, rgba(212, 176, 120, 0.34), transparent 50%),
+    linear-gradient(168deg, #f8f0df 0%, #eddec2 56%, #e4cfa9 100%);
+  box-shadow:
+    0 16px 46px rgba(8, 6, 4, 0.58),
+    inset 0 0 28px rgba(176, 126, 60, 0.18);
+  padding: 26px 26px 20px;
+}
+
+.vn-speaker {
+  border-radius: 22px 12px 20px 14px / 14px 20px 12px 18px;
+  padding: 4px 18px;
+  font-size: 0.98rem;
+  letter-spacing: 0.05em;
+  top: -19px;
+}
+
+.vn-text {
+  font-family: 'Cormorant Garamond', 'Frank Ruhl Libre', Georgia, serif;
+  font-size: clamp(1.18rem, 3.3vw, 1.38rem);
+  font-weight: 600;
+  line-height: 1.48;
+  letter-spacing: 0.01em;
+}
+
+.vn-chip-btn {
+  border-radius: 22px 14px 20px 16px / 14px 20px 14px 18px;
+  font-size: 0.76rem;
+  padding: 6px 14px;
+}
+
+/* Organic Watercolor Modals, Cards, Battle Elements & Toasts */
+.modal-card {
+  border-radius: 28px 38px 24px 36px / 22px 28px 20px 26px;
+  background:
+    radial-gradient(circle at 15% 12%, rgba(226, 172, 92, 0.16), transparent 44%),
+    radial-gradient(circle at 88% 86%, rgba(84, 122, 132, 0.16), transparent 44%),
+    linear-gradient(170deg, #27211c 0%, #1d1815 100%);
+  border: 2px solid rgba(217, 155, 67, 0.56);
+}
+
+.info-card,
+.pstat-card,
+.enemy-card,
+.battle-command-panel,
+.toast {
+  border-radius: 20px 14px 22px 16px / 14px 20px 14px 18px;
+}
+
+.battle-log-strip {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  border-radius: 18px 18px 0 0;
+  margin: 0 8px;
+}
+
+.party-avatar {
+  border-radius: 46% 54% 44% 56% / 48% 44% 56% 52%;
+}
+
+.mtab {
+  border-radius: 18px 12px 16px 14px / 12px 16px 12px 14px;
+  font-size: 0.88rem;
+}
+
+.battle-active-actor {
+  font-size: 0.96rem;
+}
+
+.toast {
+  border-radius: 24px 16px 22px 18px / 16px 22px 14px 20px;
+}

@@ -6,6 +6,16 @@ const PORTRAIT_IMAGES = {
   samuel: 'assets/art/portrait_samuel.jpg',
   jonas: 'assets/art/portrait_jonas.jpg',
   dimitri: 'assets/art/portrait_dimitri.jpg',
+  dimitri_beast: 'assets/art/portrait_dimitri_beast.png',
+  narrador: 'assets/art/portrait_narrador.png',
+  daniel: 'assets/art/portrait_daniel.png',
+  angel: 'assets/art/portrait_angel.png',
+  anciana: 'assets/art/portrait_anciana.png',
+  joven: 'assets/art/portrait_joven.png',
+  embarazada: 'assets/art/portrait_embarazada.png',
+  profeta: 'assets/art/portrait_profeta.png',
+  dona: 'assets/art/portrait_dona.png',
+  profesora: 'assets/art/portrait_profesora.png',
 };
 
 function drawWatercolorWash(ctx, w, h, c1, c2, c3) {
