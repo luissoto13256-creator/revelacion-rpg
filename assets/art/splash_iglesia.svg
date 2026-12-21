@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#19161e"/>
+      <stop offset="50%" stop-color="#302422"/>
+      <stop offset="100%" stop-color="#523728"/>
+    </linearGradient>
+    <radialGradient id="windowGlow" cx="50%" cy="32%" r="36%">
+      <stop offset="0%" stop-color="#ffe7ad" stop-opacity="0.88"/>
+      <stop offset="45%" stop-color="#d99443" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#201814" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="candle" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff0c4" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#e89a3c" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#e89a3c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#windowGlow)"/>
+
+  <!-- Stained arched window -->
+  <path d="M560,360 L560,165 Q640,75 720,165 L720,360 Z" fill="#f5d28c" opacity="0.28" stroke="#d99b43" stroke-width="5"/>
+  <rect x="635" y="132" width="10" height="228" fill="#231914" opacity="0.65"/>
+  <rect x="560" y="218" width="160" height="10" fill="#231914" opacity="0.65"/>
+
+  <!-- Light rays -->
+  <polygon points="565,355 715,355 960,720 320,720" fill="#ffe19e" opacity="0.1"/>
+
+  <!-- Pews -->
+  <g fill="#261b15" stroke="#4f3728" stroke-width="2">
+    <rect x="160" y="455" width="380" height="28"/>
+    <rect x="740" y="455" width="380" height="28"/>
+    <rect x="120" y="535" width="410" height="36"/>
+    <rect x="750" y="535" width="410" height="36"/>
+    <rect x="80" y="625" width="430" height="44"/>
+    <rect x="770" y="625" width="430" height="44"/>
+  </g>
+
+  <!-- Warm candles -->
+  <g>
+    <circle cx="460" cy="408" r="56" fill="url(#candle)"/>
+    <rect x="456" y="405" width="8" height="28" fill="#f3e6ca"/>
+    <circle cx="820" cy="408" r="56" fill="url(#candle)"/>
+    <rect x="816" y="405" width="8" height="28" fill="#f3e6ca"/>
+  </g>
+</svg>

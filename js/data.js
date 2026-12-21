@@ -1,0 +1,361 @@
+// 100% Original Content Data from "Revelación: Un Apocalipsis Dominicano" by Luis Soto
+
+const GAME_DATA = {
+  acts: [
+    { id: 1, label: 'Acto I', title: 'El llamado', objective: 'Explora la Parada Mella, ve a la Universidad y luego regresa a tu barrio.' },
+    { id: 2, label: 'Acto II', title: 'La grieta', objective: 'Habla con Samuel en la esquina del barrio y enfrenta la sombra en tu habitación.' },
+    { id: 3, label: 'Acto III', title: 'Los sueños se intensifican', objective: 'Visita la pequeña iglesia de barrio y habla con Jonás.' },
+    { id: 4, label: 'Acto IV', title: 'El despertar', objective: 'Acude a la Casa Abandonada de los Siete soñadores.' },
+    { id: 5, label: 'Acto V', title: 'El Arrebato Digital', objective: 'Cruza al Distrito del Caos, investiga las 144,000 ropas y encuentra a Daniel.' },
+    { id: 6, label: 'Acto VI', title: 'La Ciudad de Cristal', objective: 'Infíltrate en la Ciudad de Cristal y confronta a Dimitri Candelop.' },
+    { id: 7, label: 'Acto VII', title: 'La Espera Final', objective: 'Sobrevive en el Desierto de Dunas, protege al único niño y aguarda la victoria.' },
+  ],
+
+  asterisks: {
+    guagua: {
+      category: 'Cultura Dominicana',
+      title: '* La guagua y los cobradores',
+      body: 'En República Dominicana, "guagua" es el autobús de transporte público. Los cobradores vocean la ruta desde la puerta: "Mella, Megacentro, Charles…" — una estampa viva de Santo Domingo Este con la que inicia el viaje de Laura.',
+      source: 'Fuente: Revelación, Capítulo 1 — "El llamado"',
+    },
+    habichuelas: {
+      category: 'Cultura Dominicana',
+      title: '* Habichuelas en Semana Santa',
+      body: 'El texto original describe la expresión agotada de Laura "como si no hubiera habichuelas en una semana santa", aludiendo a las famosas habichuelas con dulce, tradición imprescindible de la gastronomía dominicana en esa época.',
+      source: 'Fuente: Revelación, Capítulo 1',
+    },
+    play: {
+      category: 'Cultura Dominicana',
+      title: '* Yendo al "play"',
+      body: 'En el lenguaje cotidiano dominicano, el "play" es el campo de béisbol o softball del barrio. Mientras el mundo cotidiano sigue intacto —doñas vendiendo empanadas, motores, niños con mochilas rotas—, Laura ya siente el cambio.',
+      source: 'Fuente: Revelación, Capítulo 1',
+    },
+    grieta: {
+      category: 'Símbolo Central',
+      title: '* La grieta de fuego en el pecho',
+      body: 'No es tristeza ni ansiedad: es una fractura ardiente que cruza el pecho de Laura de lado a lado. Más adelante se revela que esa misma grieta espiritual es lo único que la inteligencia artificial de Babel no puede hackear ni leer.',
+      source: 'Fuente: Revelación, Cap. 1–2 y Resumen de la Trama',
+    },
+    angel: {
+      category: 'Símbolo Central',
+      title: '* El ángel sin rostro',
+      body: 'Según las Notas del Autor, la portada fue lo más difícil de elegir hasta decidirse por el ángel: una figura alta y luminosa sin rostro visible que habla sin mover los labios, clave tanto para Laura como para El Narrador.',
+      source: 'Fuente: Revelación, Cap. 1–2 y Notas del Autor',
+    },
+    samuel: {
+      category: 'Personajes',
+      title: '* Samuel y "el tiempo está cerca"',
+      body: 'Su nombre se inspira en la tradición bíblica del profeta que escucha el llamado. Aparece en la esquina del barrio sabiendo de antemano que Laura llegaría y es parte central de la resistencia espiritual.',
+      source: 'Fuente: Revelación, Capítulo 2 — "La grieta"',
+    },
+    jinetes: {
+      category: 'Visión del Apocalipsis',
+      title: '* Los sellos y los cuatro jinetes',
+      body: 'Una mano invisible rompe sellos antiguos y cruzan el horizonte cuatro jinetes: el blanco, el rojo (con espada manchada de fuego), el negro y el pálido montando sobre la misma Muerte. El autor menciona inspiración directa en el arte del libro de Apocalipsis de JW.ORG.',
+      source: 'Fuente: Revelación, Cap. 3–4 y Notas del Autor',
+    },
+    jonas: {
+      category: 'Personajes',
+      title: '* Jonás, el guía sin sotana',
+      body: 'No es un cura tradicional ni habla en sermones largos. Su frase resume el arco de Laura: "A veces, Dios elige a los que dudan… para que la fe no sea costumbre, sino fuego que nace de dentro."',
+      source: 'Fuente: Revelación, Capítulo 3',
+    },
+    siete: {
+      category: 'Escenario Clave',
+      title: '* La casa abandonada y los siete',
+      body: 'Una vieja casa con ventanas rotas, grafitis desvaídos y mantas oscuras. Allí se reúnen siete personas que comparten el mismo insomnio profético: entre ellas una anciana con cataratas, un joven con tatuajes de cruces rotas y una mujer embarazada.',
+      source: 'Fuente: Revelación, Capítulo 4 — "El despertar"',
+    },
+    marca: {
+      category: 'Símbolo Central',
+      title: '* Marca digital vs. marca espiritual',
+      body: 'La anciana advierte: muchos piensan que la marca de la bestia será solo digital, pero la verdadera marca es espiritual. Jonás añade que no se impone: se elige cuando uno entrega su voluntad al miedo, al orgullo o al poder.',
+      source: 'Fuente: Revelación, Capítulo 4',
+    },
+    arrebato: {
+      category: 'Trama del Anticristo',
+      title: '* El Arrebato Digital (144,000)',
+      body: 'Cuando 144,000 personas desaparecen súbitamente dejando solo su ropa, Dimitri Candelop no permite el pánico: cataloga el suceso como un ataque masivo de deepfakes y "fake news", borrando digitalmente a los desaparecidos.',
+      source: 'Fuente: Parte 2 — Era de la Post-Verdad Digital',
+    },
+    chip_babel: {
+      category: 'Trama del Anticristo',
+      title: '* El Chip Babel',
+      body: 'El régimen fomenta el caos mediante bandas criminales para obligar a la población asustada a aceptar el "Chip Babel" bajo la falsa promesa de seguridad, acompañado de drogas legalizadas y una crisis global de infertilidad.',
+      source: 'Fuente: Parte 2 — La Dictadura, la Purga y el Caos Social',
+    },
+    magnicidio: {
+      category: 'Giro Argumental',
+      title: '* El disparo de Daniel',
+      body: 'Daniel, francotirador y pareja de Laura, decide actuar contra las injusticias y asesina a Dimitri Candelop de un disparo certero en el ojo durante un discurso. Sin embargo, al tercer día Dimitri resucita marcado con un solo ojo.',
+      source: 'Fuente: Parte 2 — El Magnicidio y la Resurrección Profana',
+    },
+    profetas: {
+      category: 'Persecución (3.5 años)',
+      title: '* Elías y Moisés en Jerusalén',
+      body: 'Durante los 3.5 años de intensa persecución contra los creyentes sin chip que huyen al desierto, los profetas Elías y Moisés se manifiestan en Jerusalén antes de ser martirizados.',
+      source: 'Fuente: Parte 2 — La Gran Tribulación',
+    },
+    unico_nino: {
+      category: 'Milagro del Desierto',
+      title: '* El único niño del mundo',
+      body: 'En medio de la esterilidad global, el hambre atroz y la persecución tras la resurrección de Dimitri, Laura queda embarazada de Daniel y da a luz en el desierto al único niño nacido en la Tierra.',
+      source: 'Fuente: Parte 2 — Laura y el Milagro en el Desierto',
+    },
+    narrador: {
+      category: 'Easter Egg / Metanarrativa',
+      title: '* El Narrador secreto',
+      body: 'En las Notas del Autor, Luis Soto confirma que El Narrador no es una voz externa: es un personaje importante que fue uno de los primeros en recibir las visiones del Apocalipsis.',
+      source: 'Fuente: Notas del Autor — Luis Soto',
+    },
+    storyboard: {
+      category: 'Notas del Autor',
+      title: '* El cómic que nació como guion',
+      body: 'La idea original de Luis Soto era hacer un cómic, pero el tiempo solo le alcanzó para el storyboard y el guion — y con humor añade que "se parece más a las historias chafas de Wattpad". Hoy cobra vida como RPG.',
+      source: 'Fuente: Notas del Autor — Luis Soto',
+    },
+    nini: {
+      category: 'Dedicatoria / Easter Egg',
+      title: '* Gracias a Nini y los amigos',
+      body: 'El autor cierra su borrador destacando la participación de algunos amigos que leían sus capítulos y le daban ideas para seguir escribiendo, "en especial Nini".',
+      source: 'Fuente: Notas del Autor — Luis Soto',
+    },
+  },
+
+  achievements: [
+    { id: 'primer_llamado', icon: '⚡', title: '¿Me llamas?', desc: 'Escucha el trueno al salir de la Universidad.' },
+    { id: 'la_grieta', icon: '🔥', title: 'La Grieta', desc: 'Habla con Samuel y descubre la grieta ardiente en tu pecho.' },
+    { id: 'sombra_espejo', icon: '🪞', title: 'Tras el Espejo', desc: 'Derrota a La Sombra de la Pared en la habitación de Laura.' },
+    { id: 'duda_y_fe', icon: '🕯', title: 'Fuego que nace dentro', desc: 'Encuentra a Jonás en la pequeña iglesia de barrio.' },
+    { id: 'siete_sonadores', icon: '🏠', title: 'Los Siete Soñadores', desc: 'Reúnete con el grupo en la casa abandonada.' },
+    { id: 'jinetes_vencidos', icon: '🐎', title: 'Sellos Rotos', desc: 'Sobrevive al combate contra los Jinetes del Apocalipsis.' },
+    { id: 'arrebato_digital', icon: '👕', title: '144,000 Silencios', desc: 'Presencia el vacío dejado tras el Arrebato Digital.' },
+    { id: 'aliado_daniel', icon: '🎯', title: 'El Francotirador', desc: 'Únete a Daniel en el Distrito del Caos.' },
+    { id: 'ciudad_cristal', icon: '🏙', title: 'Ciudad de Cristal', desc: 'Llega a la torre de la IA Babel de Dimitri Candelop.' },
+    { id: 'disparo_ojo', icon: '👁', title: 'Disparo en el Ojo', desc: 'Completa la confrontación y el magnicidio de Dimitri.' },
+    { id: 'tercer_dia', icon: '🩸', title: 'Tercer Día', desc: 'Enfrenta a Dimitri Resucitado — La Bestia de Un Solo Ojo.' },
+    { id: 'elias_moises', icon: '📜', title: 'Testigos de Jerusalén', desc: 'Contempla la visión de Elías y Moisés en el desierto.' },
+    { id: 'unico_nino', icon: '✨', title: 'El Único Niño', desc: 'Protege el milagro en el refugio del desierto.' },
+    { id: 'espera_final', icon: '🌅', title: 'La Espera Final', desc: 'Completa la historia principal de Revelación.' },
+    { id: 'asterisco_5', icon: '📘', title: 'Lector Atento', desc: 'Descubre 5 Asteriscos de la Historia.' },
+    { id: 'asterisco_all', icon: '📚', title: 'Archivista de Revelación', desc: 'Descubre los 18 Asteriscos y Notas del Autor.' },
+    { id: 'homenaje_nini', icon: '💛', title: 'Para Nini', desc: 'Encuentra la nota escondida de dedicatoria del autor.' },
+    { id: 'empanada_fan', icon: '🥟', title: 'Empanada de la Doña', desc: 'Prueba la empanada del barrio en la Parada Mella.' },
+    { id: 'explorador', icon: '🗺', title: 'Explorador de RD a Babel', desc: 'Visita las 8 zonas del mundo abierto.' },
+    { id: 'nivel_10', icon: '⬆', title: 'Despertar Pleno', desc: 'Lleva al grupo al nivel 10 o superior.' },
+    { id: 'sin_chip', icon: '🛡', title: 'Corazón Inhackeable', desc: 'Rechaza el Chip Babel en el Distrito del Caos.' },
+    { id: 'boss_rush', icon: '👑', title: 'Vencedor de los Sellos', desc: 'Derrota al Jefe Final: El Núcleo de Babel y la Bestia.' },
+  ],
+
+  items: {
+    empanada: { id: 'empanada', name: 'Empanada de la Doña', desc: 'Recupera 55 PV a un aliado. Recién hecha en la esquina.', type: 'healHp', amount: 55 },
+    cafe: { id: 'cafe', name: 'Café Dominicano', desc: 'Recupera 30 FE/Espíritu a un aliado.', type: 'healSp', amount: 30 },
+    agua_play: { id: 'agua_play', name: 'Agua Fría del Play', desc: 'Recupera 45 PV y 15 FE a un aliado.', type: 'healBoth', hp: 45, sp: 15 },
+    pan_desierto: { id: 'pan_desierto', name: 'Pan del Refugio', desc: 'Recupera 90 PV a todo el grupo.', type: 'healAllHp', amount: 90 },
+    aceite_fe: { id: 'aceite_fe', name: 'Aceite de Fe', desc: 'Revive a un aliado caído con 60 % de PV.', type: 'revive', pct: 0.6 },
+    sello_antiguo: { id: 'sello_antiguo', name: 'Fragmento de Sello', desc: 'Inflige 140 de daño espiritual a un enemigo.', type: 'damage', amount: 140 },
+    estampa_luz: { id: 'estampa_luz', name: 'Oración Escrita', desc: 'Restaura 40 FE a todo el grupo.', type: 'healAllSp', amount: 40 },
+  },
+
+  initialParty: [
+    {
+      id: 'laura',
+      name: 'Laura',
+      role: 'La Elegida',
+      portrait: 'laura',
+      lv: 1, xp: 0, xpNext: 60,
+      hp: 110, maxHp: 110, sp: 45, maxSp: 45,
+      atk: 18, def: 12, spd: 16,
+      skills: [
+        { id: 'grieta_fuego', name: 'Grieta de Fuego', cost: 12, power: 2.0, type: 'dmg', desc: 'Llama espiritual que Babel no puede hackear.' },
+        { id: 'fe_duda', name: 'Chispa de Certeza', cost: 10, power: 55, type: 'heal', desc: 'Sana a un aliado con luz serena.' },
+        { id: 'eco_trueno', name: 'Eco del Trueno', cost: 18, power: 1.55, type: 'aoe', desc: 'Impacta a todos los enemigos.' },
+      ],
+    },
+    {
+      id: 'samuel',
+      name: 'Samuel',
+      role: 'Resistencia Espiritual',
+      portrait: 'samuel',
+      unlocked: false,
+      lv: 1, xp: 0, xpNext: 60,
+      hp: 100, maxHp: 100, sp: 52, maxSp: 52,
+      atk: 15, def: 13, spd: 14,
+      skills: [
+        { id: 'tiempo_cerca', name: 'El Tiempo Está Cerca', cost: 10, power: 1.75, type: 'dmg', desc: 'Golpe firme cargado de advertencia.' },
+        { id: 'consuelo', name: 'Mano de Consuelo', cost: 14, power: 68, type: 'healAll', desc: 'Restaura PV a todo el grupo.' },
+        { id: 'guardia_alba', name: 'Vigilia Nocturna', cost: 12, power: 1, type: 'buffDef', desc: 'Aumenta la defensa de todo el grupo.' },
+      ],
+    },
+    {
+      id: 'jonas',
+      name: 'Jonás',
+      role: 'Guía Espiritual',
+      portrait: 'jonas',
+      unlocked: false,
+      lv: 2, xp: 0, xpNext: 80,
+      hp: 118, maxHp: 118, sp: 60, maxSp: 60,
+      atk: 14, def: 15, spd: 11,
+      skills: [
+        { id: 'oracion_fuego', name: 'Fuego Interior', cost: 12, power: 1.85, type: 'dmg', desc: 'Ataque de luz contra sombras y espectros.' },
+        { id: 'restauracion', name: 'Oración Serena', cost: 16, power: 85, type: 'healAll', desc: 'Cura profundamente al grupo.' },
+        { id: 'romper_sello', name: 'Palabra Firme', cost: 15, power: 1.5, type: 'aoe', desc: 'Sacude a todos los enemigos.' },
+      ],
+    },
+    {
+      id: 'daniel',
+      name: 'Daniel',
+      role: 'Francotirador',
+      portrait: 'daniel',
+      unlocked: false,
+      lv: 5, xp: 0, xpNext: 140,
+      hp: 145, maxHp: 145, sp: 58, maxSp: 58,
+      atk: 30, def: 16, spd: 20,
+      skills: [
+        { id: 'tiro_certero', name: 'Tiro Certero', cost: 14, power: 2.5, type: 'dmgShot', desc: 'Disparo preciso de alto impacto crítico.' },
+        { id: 'rafaga', name: 'Fuego de Cobertura', cost: 16, power: 1.65, type: 'aoeShot', desc: 'Barre drones y bandas enemigas.' },
+        { id: 'ojo_firme', name: 'Mira en el Ojo', cost: 18, power: 2.8, type: 'dmgShot', desc: 'Atraviesa ilusiones y deepfakes.' },
+      ],
+    },
+  ],
+
+  enemies: {
+    sombra_menor: { id: 'sombra_menor', name: 'Sombra Errante', sprite: 'sombra', hp: 58, atk: 12, def: 4, spd: 10, xp: 24 },
+    espiral_negra: { id: 'espiral_negra', name: 'Espiral de Duda', sprite: 'espiral', hp: 72, atk: 15, def: 6, spd: 12, xp: 34 },
+    banda_caos: { id: 'banda_caos', name: 'Banda del Caos', sprite: 'banda', hp: 96, atk: 20, def: 8, spd: 13, xp: 48 },
+    dron_babel: { id: 'dron_babel', name: 'Dron Deepfake Babel', sprite: 'dron_babel', hp: 108, atk: 22, def: 11, spd: 16, xp: 56 },
+
+    // 7 Major Bosses
+    boss_sombra: { id: 'boss_sombra', name: 'La Sombra de la Pared', sprite: 'sombra', boss: true, hp: 145, atk: 18, def: 6, spd: 12, xp: 90, skillName: 'Susurro Helado' },
+    boss_jinete_blanco: { id: 'boss_jinete_blanco', name: 'Jinete Blanco', sprite: 'jinete_blanco', boss: true, hp: 160, atk: 20, def: 9, spd: 13, xp: 100, skillName: 'Corona Falsa' },
+    boss_jinete_rojo: { id: 'boss_jinete_rojo', name: 'Jinete Rojo', sprite: 'jinete_rojo', boss: true, hp: 185, atk: 23, def: 10, spd: 14, xp: 115, skillName: 'Espada de Fuego' },
+    boss_jinete_palido: { id: 'boss_jinete_palido', name: 'Jinete Pálido (Muerte)', sprite: 'jinete_palido', boss: true, hp: 235, atk: 25, def: 11, spd: 15, xp: 150, skillName: 'Sombra Mortal' },
+    boss_operador: { id: 'boss_operador', name: 'Operador de la Red Babel', sprite: 'dron_babel', boss: true, hp: 280, atk: 27, def: 13, spd: 16, xp: 185, skillName: 'Pulso Chip Babel' },
+    boss_dimitri: { id: 'boss_dimitri', name: 'Dimitri Candelop', sprite: 'dimitri', boss: true, hp: 360, atk: 32, def: 15, spd: 17, xp: 240, skillName: 'Deepfake Masivo' },
+    boss_bestia: { id: 'boss_bestia', name: 'La Bestia de Un Solo Ojo', sprite: 'bestia_ojo', boss: true, hp: 520, atk: 39, def: 18, spd: 18, xp: 400, skillName: 'Culto de Babel', reviveOnce: true },
+  },
+
+  dialogues: {
+    intro: [
+      { speaker: 'El Narrador', portraitLeft: 'narrador', asterisk: 'storyboard', text: '¿Cómo comenzar? Si las cosas grandes comienzan en lo pequeño, como una brisa ligera que se vuelve huracán…' },
+      { speaker: 'El Narrador', portraitLeft: 'narrador', asterisk: 'narrador', text: 'Laura vivía entre paredes grises en República Dominicana. No era dada a creer en religiones ni sermones eternos. Para ella, el mundo era lo que se ve y se escucha.' },
+      { speaker: 'Voz en el Eco', portraitRight: 'angel', text: '“Tú fuiste elegida…”' },
+      { speaker: 'Laura', portraitLeft: 'laura', text: '¿Me llamas…? No… seguro fue el cansancio de la guagua. Pero esa grieta en mi pecho todavía arde.' },
+    ],
+    cobrador: [
+      { speaker: 'Cobrador de Guagua', portraitRight: 'default', asterisk: 'guagua', text: '¡Mella, Megacentro, Charles! ¡Sube rápido que vamos llenos!' },
+      { speaker: 'Laura', portraitLeft: 'laura', text: 'Todo sigue igual afuera… como si el cielo no estuviera anunciando nada.' },
+    ],
+    dona_empanadas: [
+      { speaker: 'Doña de las Empanadas', portraitRight: 'dona', asterisk: 'habichuelas', text: '¡Ay, mija! Tienes cara como si no hubiera habichuelas en Semana Santa. Llévate esta empanada caliente.' },
+      { speaker: 'Laura', portraitLeft: 'laura', text: 'Gracias, doña. De verdad necesitaba algo normal hoy.' },
+    ],
+    ninos_play: [
+      { speaker: 'Niño con mochila rota', portraitRight: 'default', asterisk: 'play', text: '¡Vamos pal play antes de que caiga el agua! El cielo está gris pero no llueve nada.' },
+    ],
+    profesora: [
+      { speaker: 'Profesora de Historia', portraitRight: 'profesora', text: '…y así, en la época colonial, el choque entre Cristóbal Colón y los taínos cambió la historia de esta isla para siempre.' },
+      { speaker: 'Laura', portraitLeft: 'laura', text: '(Sus palabras me suenan lejanas… como si vinieran de un túnel o una radio con mala señal. Como si todo ya estuviera escrito.)' },
+      { speaker: 'Laura', portraitLeft: 'laura', text: 'Voy a salir al patio de la Universidad. Siento un peso enorme en el aire…' },
+    ],
+    trueno_universidad: [
+      { speaker: 'El Narrador', portraitLeft: 'narrador', sfx: 'thunder', text: 'Al salir de clase, el cielo tronó fuerte. Un relámpago cruzó de este a oeste sin dejar caer una sola gota.' },
+      { speaker: 'Laura', portraitLeft: 'laura', text: 'Nadie le dio importancia… pero ese trueno dijo mi nombre sin una voz.' },
+      {
+        speaker: 'Laura',
+        portraitLeft: 'laura',
+        text: '¿Qué hago con esto que siento?',
+        choices: [
+          { label: 'Decido escuchar el llamado.', effect: { faith: 2, spBonus: 5 } },
+          { label: 'Trato de buscarle explicación lógica.', effect: { curiosity: 2, atkBonus: 2 } },
+        ],
+      },
+      { speaker: 'El Narrador', portraitLeft: 'narrador', text: 'Porque algo dentro de ella ya estaba despierto… La curiosidad.' },
+    ],
+    samuel_barrio: [
+      { speaker: 'Samuel', portraitRight: 'samuel', asterisk: 'samuel', text: 'Te estaba esperando.' },
+      { speaker: 'Laura', portraitLeft: 'laura', text: '¿Esperarme? ¿Cómo sabes quién soy?' },
+      { speaker: 'Samuel', portraitRight: 'samuel', text: 'Sí, mi nombre es Samuel. Sabía que llegarías. El tiempo está cerca.' },
+      { speaker: 'Laura', portraitLeft: 'laura', asterisk: 'grieta', text: '(Y se fue así como apareció… dejando esta grieta ardiendo en mi pecho.)' },
+      { speaker: 'Samuel', portraitRight: 'samuel', text: 'Ve a tu habitación esta noche. Cuando el bombillo parpadee dos veces, no corras.' },
+    ],
+    espejo_laura: [
+      { speaker: 'El Narrador', portraitLeft: 'narrador', text: 'El abanico hacía su ruido acostumbrado y el bombillo amarillento parpadeó dos veces hasta apagarse por un segundo.' },
+      { speaker: 'Voz en la Pared', portraitRight: 'angel', asterisk: 'angel', text: '“Es tu tiempo, Laura… Ven.”' },
+      { speaker: 'Laura', portraitLeft: 'laura', text: 'En el reflejo del espejo… ¡una figura luminosa sin rostro! Y una sombra oscura cruza la pared.' },
+    ],
+    post_sombra: [
+      { speaker: 'Samuel', portraitRight: 'samuel', text: 'La sombra cedió ante la luz que hay en ti. No estás loca, Laura. A partir de hoy caminaré contigo.' },
+      { speaker: 'Laura', portraitLeft: 'laura', text: 'Tuve un sueño más claro: una mano rompía sellos y vi cuatro jinetes cruzar el horizonte.' },
+      { speaker: 'Samuel', portraitRight: 'samuel', text: 'Ve a la pequeña iglesia del barrio. Allí nos espera Jonás.' },
+    ],
+    jonas_iglesia: [
+      { speaker: 'Jonás', portraitRight: 'jonas', asterisk: 'jonas', text: '¿Eres creyente?' },
+      { speaker: 'Laura', portraitLeft: 'laura', text: 'No lo sé. Creo que no.' },
+      { speaker: 'Jonás', portraitRight: 'jonas', text: 'Entonces quizás estás justo donde necesitas estar. A veces, Dios elige a los que dudan… para que la fe no sea costumbre, sino fuego que nace de dentro.' },
+      { speaker: 'Laura', portraitLeft: 'laura', text: '¿Y si solo estoy perdiendo la cabeza?' },
+      { speaker: 'Jonás', portraitRight: 'jonas', text: '¿Y si no estás perdiendo la cabeza? ¿Y si estás despertando?' },
+      { speaker: 'Jonás', portraitRight: 'jonas', asterisk: 'jinetes', text: 'El cielo se abre y los sellos están cayendo. Iré con ustedes a la Casa Abandonada. Allí esperan los demás.' },
+    ],
+    casa_siete: [
+      { speaker: 'El Narrador', portraitLeft: 'narrador', asterisk: 'siete', text: 'Adentro, las paredes estaban cubiertas con mantas oscuras. Había siete personas en total. Todos habían soñado.' },
+      { speaker: 'Mujer embarazada', portraitRight: 'embarazada', text: 'Una mujer en mi sueño tenía una marca en la frente… una espiral negra. Donde iba, la muerte la seguía.' },
+      { speaker: 'Anciana con cataratas', portraitRight: 'anciana', asterisk: 'marca', text: 'Muchos piensan que será digital, una tecnología. Pero la verdadera marca… será espiritual. Algo que se ve con el alma.' },
+      { speaker: 'Joven de cruces rotas', portraitRight: 'joven', text: 'Todos tenemos miedo de que el mundo ya haya empezado a caer.' },
+      { speaker: 'Jonás', portraitRight: 'jonas', text: 'No es algo que se nos impone… es algo que se elige. Cuando uno entrega su voluntad al miedo, al orgullo o al poder, ahí empieza a formarse.' },
+      { speaker: 'Voz en la Mente', portraitRight: 'angel', text: '“Prepárate… la bestia ya ha despertado.”' },
+    ],
+    arrebato_entrada: [
+      { speaker: 'El Narrador', portraitLeft: 'narrador', asterisk: 'arrebato', text: 'No colapsó con fuego literal. El mundo cayó bajo la Era de la Post-Verdad Digital. 144,000 personas desaparecieron dejando solo su ropa.' },
+      { speaker: 'Pantalla de Babel', portraitRight: 'dimitri', text: '“Son solo deepfakes y fake news. Mantengan la calma. Adquieran el Chip Babel para su seguridad.” — Dimitri Candelop.' },
+      { speaker: 'Samuel', portraitRight: 'samuel', asterisk: 'chip_babel', text: 'Las bandas del caos controlan la calle y las drogas son legalizadas para anestesiar a la gente. Debemos encontrar a Daniel.' },
+    ],
+    daniel_encuentro: [
+      { speaker: 'Daniel', portraitRight: 'daniel', text: '¡Agáchense! Esos drones de Babel barren el sector. ¿Son los del grupo de la casa abandonada?' },
+      { speaker: 'Laura', portraitLeft: 'laura', text: 'Sí. Esta grieta en mi pecho no deja que la IA me rastree. No aceptaremos el chip.' },
+      {
+        speaker: 'Puesto de Control Babel',
+        portraitRight: 'dron_babel',
+        text: '“Ciudadana Laura: acepte el Chip Babel y reciba seguridad inmediata.”',
+        choices: [
+          { label: 'Rechazar el Chip Babel y proteger mi alma.', effect: { rejectChip: true, faith: 3 } },
+          { label: 'Destruir el altavoz con ayuda de Daniel.', effect: { rejectChip: true, atkBonus: 4 } },
+        ],
+      },
+      { speaker: 'Daniel', portraitRight: 'daniel', text: 'Me uno a ustedes. Si Dimitri Candelop sigue en su torre de cristal, voy a detenerlo con mis propias manos.' },
+    ],
+    dimitri_discurso: [
+      { speaker: 'Dimitri Candelop', portraitRight: 'dimitri', text: 'Bienvenidos a mi Ciudad de Cristal. Un mundo sin miedo, sin recuerdos molestos, guiado por la perfección de la red Babel.' },
+      { speaker: 'Laura', portraitLeft: 'laura', text: '¡Borraste a 144,000 personas como si nunca hubieran existido! ¡Nos estás robando la voluntad!' },
+      { speaker: 'Dimitri Candelop', portraitRight: 'dimitri', text: 'Interesante… mi sistema no puede leer esa grieta que arde en tu pecho. Tendré que apagarla personalmente.' },
+    ],
+    post_dimitri_magnicidio: [
+      { speaker: 'El Narrador', portraitLeft: 'narrador', sfx: 'shot', asterisk: 'magnicidio', text: 'En medio del discurso, Daniel levantó su rifle con pulso firme. Un disparo certero alcanzó a Dimitri Candelop directamente en el ojo.' },
+      { speaker: 'Daniel', portraitRight: 'daniel', text: '¡Vámonos al desierto ahora! ¡Sus fuerzas van a cerrar toda la ciudad!' },
+      { speaker: 'El Narrador', portraitLeft: 'narrador', text: 'Pero el alivio duró poco… al tercer día, Dimitri resucitó marcado con un solo ojo.' },
+    ],
+    elias_moises_vision: [
+      { speaker: 'Profetas Elías y Moisés', portraitRight: 'profeta', asterisk: 'profetas', text: 'En Jerusalén, durante los 3.5 años de persecución, los dos testigos levantaron su voz antes de ser martirizados.' },
+      { speaker: 'Jonás', portraitRight: 'jonas', text: 'No caminamos solos en estas dunas llenas de ojos. La promesa sigue viva.' },
+    ],
+    unico_nino_escena: [
+      { speaker: 'El Narrador', portraitLeft: 'narrador', asterisk: 'unico_nino', text: 'En medio de la infertilidad global y el hambre atroz del desierto, ocurrió un milagro.' },
+      { speaker: 'Laura', portraitLeft: 'laura', text: 'Es el único niño nacido en la Tierra desde la resurrección de Dimitri…' },
+      { speaker: 'Daniel', portraitRight: 'daniel', text: 'Lo protegeremos con nuestra vida. ¡Ahí viene Dimitri Resucitado con todo el poder de Babel!' },
+    ],
+    final_espera: [
+      { speaker: 'Dimitri Resucitado', portraitRight: 'dimitri_beast', text: 'No… ¡mi red no alcanza esa luz! ¿Qué clase de fuego es ese que no puedo borrar?' },
+      { speaker: 'Laura', portraitLeft: 'laura', text: 'La verdadera marca no se pone en la piel, Dimitri. Y el amor que nos sostiene no puede ser hackeado.' },
+      { speaker: 'El Narrador', portraitLeft: 'narrador', text: 'Al límite de sus fuerzas y orando sin descanso en medio del desierto, el grupo aguarda la venida inminente de Cristo para librar la batalla final contra Satanás, Babel y el imperio de la Bestia.' },
+      { speaker: 'Luis Soto (Nota Final)', portraitLeft: 'narrador', asterisk: 'nini', text: 'Gracias por jugar «Revelación: Un Apocalipsis Dominicano». Dedicado a todos los amigos que apoyaron esta historia, en especial a Nini.' },
+    ],
+    nota_nini: [
+      { speaker: 'Nota Escondida del Autor', portraitLeft: 'narrador', asterisk: 'nini', text: 'Encontraste el cuaderno secreto del storyboard original de Luis Soto. "Espero que les guste esta historia y destacar la participación de algunos amigos que fueron los que leían y me dieron ideas para hacer esto, en especial Nini."' },
+    ],
+    nota_narrador: [
+      { speaker: 'El Narrador', portraitLeft: 'narrador', asterisk: 'narrador', text: 'Yo también vi los primeros sellos romperse antes de que Laura bajara de la guagua. Todo quedó escrito para quien decida escuchar.' },
+    ],
+  },
+};
+
+window.GAME_DATA = GAME_DATA;

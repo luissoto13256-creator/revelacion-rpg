@@ -1,0 +1,11 @@
+{
+  "name": "Revelación: Un Apocalipsis Dominicano",
+  "short_name": "Revelación",
+  "description": "RPG de mundo abierto y novela visual en pixel art acuarela basado en la obra original Revelación de Luis Soto.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#161922",
+  "theme_color": "#231e1b",
+  "lang": "es"
+}

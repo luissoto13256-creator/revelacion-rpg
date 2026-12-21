@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="Revelación: Un Apocalipsis Dominicano — RPG de mundo abierto y novela visual en pixel art acuarela basado en la obra original de Luis Soto." />
+  <meta name="theme-color" content="#1e1b18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Revelación — Un Apocalipsis Dominicano (RPG)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e1b18'/%3E%3Cpath d='M16 4 L19 14 L28 16 L19 18 L16 28 L13 18 L4 16 L13 14 Z' fill='%23f2be63'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- ========== BOOT LOADING SPLASH ========== -->
+    <div id="boot-splash" class="boot-splash">
+      <div class="boot-bg" style="background-image: url('assets/art/splash_sellos.jpg');"></div>
+      <div class="boot-wash"></div>
+      <div class="boot-content">
+        <span class="splash-kicker">Cargando mundo &amp; acuarelas</span>
+        <h2 class="boot-title">REVELACIÓN</h2>
+        <p id="boot-status" class="boot-status">Preparando Santo Domingo…</p>
+        <div class="splash-loader">
+          <div id="boot-loader-bar" class="splash-loader-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle portrait hint for mobile (non-blocking) -->
+    <div id="rotate-hint" class="rotate-hint">
+      <span>↻</span> Para mejor experiencia en móvil, gira tu pantalla en horizontal
+    </div>
+
+    <!-- ========== TITLE SCREEN ========== -->
+    <section id="title-screen" class="screen active">
+      <div class="title-bg" style="background-image: url('assets/art/splash_revelacion.jpg');"></div>
+      <div class="title-wash"></div>
+      <canvas id="title-particles" class="title-particles"></canvas>
+
+      <div class="title-content">
+        <p class="title-eyebrow">De la obra original de Luis Soto</p>
+        <h1 class="title-main">REVELACIÓN</h1>
+        <p class="title-sub">Un Apocalipsis Dominicano</p>
+
+        <div class="title-actions">
+          <button id="btn-new-game" class="btn btn-primary">Nueva Partida</button>
+          <button id="btn-continue-game" class="btn btn-secondary hidden">Continuar</button>
+          <button id="btn-load-modal" class="btn btn-ghost">Cargar Partida</button>
+          <button id="btn-title-lore" class="btn btn-ghost">Asteriscos &amp; Notas</button>
+        </div>
+
+        <p class="title-quote">“Tú fuiste elegida…”</p>
+      </div>
+    </section>
+
+    <!-- ========== MAIN GAME VIEWPORT ========== -->
+    <section id="game-screen" class="screen">
+      <!-- World Canvas -->
+      <canvas id="world-canvas" width="960" height="540"></canvas>
+
+      <!-- Subtle watercolor vignette & lighting overlay -->
+      <div id="world-atmosphere" class="world-atmosphere"></div>
+
+      <!-- Top HUD -->
+      <header class="hud-top">
+        <div class="hud-location">
+          <div class="hud-zone-row">
+            <span id="hud-act" class="hud-act-tag">Acto I</span>
+            <h2 id="hud-zone-name" class="hud-zone-name">Parada Mella</h2>
+          </div>
+          <p id="hud-objective" class="hud-objective">Habla con la gente o ve a la Universidad.</p>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-fast-travel" class="hud-icon-btn" title="Viaje rápido (Guagua)" aria-label="Viaje rápido">
+            <span>🚌</span>
+          </button>
+          <button id="btn-audio-toggle" class="hud-icon-btn" title="Sonido" aria-label="Alternar sonido">
+            <span id="audio-icon">🔊</span>
+          </button>
+          <button id="btn-open-menu" class="hud-icon-btn hud-menu-btn" title="Menú (M)" aria-label="Abrir menú">
+            <span>☰</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mini-map -->
+      <div id="minimap-wrap" class="minimap-wrap" title="Minimapa">
+        <canvas id="minimap-canvas" width="110" height="80"></canvas>
+      </div>
+
+      <!-- Interaction prompt pill -->
+      <div id="interact-prompt" class="interact-prompt hidden">
+        <span class="prompt-key">A</span>
+        <span id="interact-label">Examinar</span>
+      </div>
+
+      <!-- Mobile Touch Controls -->
+      <div id="mobile-controls" class="mobile-controls">
+        <div class="dpad" aria-label="Controles de movimiento">
+          <button class="dpad-btn dpad-up" data-dir="up" aria-label="Arriba">▲</button>
+          <button class="dpad-btn dpad-left" data-dir="left" aria-label="Izquierda">◀</button>
+          <div class="dpad-center"></div>
+          <button class="dpad-btn dpad-right" data-dir="right" aria-label="Derecha">▶</button>
+          <button class="dpad-btn dpad-down" data-dir="down" aria-label="Abajo">▼</button>
+        </div>
+
+        <div class="action-pad">
+          <button id="btn-touch-run" class="action-btn action-b" aria-label="Correr o Cancelar">B</button>
+          <button id="btn-touch-act" class="action-btn action-a" aria-label="Interactuar o Confirmar">A</button>
+        </div>
+      </div>
+
+      <!-- Desktop hint bar (subtle) -->
+      <div class="desktop-hint">
+        <span>Mover: WASD / Flechas</span>
+        <span>•</span>
+        <span>Interactuar: Espacio / Enter / Z</span>
+        <span>•</span>
+        <span>Correr: Shift</span>
+        <span>•</span>
+        <span>Menú: M</span>
+      </div>
+    </section>
+
+    <!-- ========== DYNAMIC TRANSITION SPLASH ========== -->
+    <div id="splash-overlay" class="splash-overlay hidden">
+      <div id="splash-bg" class="splash-bg"></div>
+      <div class="splash-wash"></div>
+      <div class="splash-card">
+        <span id="splash-kicker" class="splash-kicker">Capítulo 1</span>
+        <h2 id="splash-title" class="splash-title">El llamado</h2>
+        <p id="splash-quote" class="splash-quote">“Algo la observaba. Algo la llamaba. Algo la esperaba.”</p>
+        <div class="splash-loader">
+          <div id="splash-loader-bar" class="splash-loader-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== VISUAL NOVEL DIALOGUE OVERLAY ========== -->
+    <div id="vn-overlay" class="vn-overlay hidden" role="dialog" aria-live="polite">
+      <div class="vn-backdrop"></div>
+      <div class="vn-stage">
+        <div id="vn-portrait-left" class="vn-portrait-frame left hidden">
+          <img id="vn-img-left" src="" alt="" />
+          <canvas id="vn-cvs-left" width="256" height="256" class="hidden"></canvas>
+        </div>
+        <div id="vn-portrait-right" class="vn-portrait-frame right hidden">
+          <img id="vn-img-right" src="" alt="" />
+          <canvas id="vn-cvs-right" width="256" height="256" class="hidden"></canvas>
+        </div>
+      </div>
+
+      <div class="vn-dialogue-wrap">
+        <div class="vn-top-controls">
+          <button id="vn-btn-asterisk" class="vn-chip-btn hidden" title="Ver asterisco de la historia">
+            * Nota / Asterisco
+          </button>
+          <div class="vn-util-btns">
+            <button id="vn-btn-log" class="vn-chip-btn">Registro</button>
+            <button id="vn-btn-auto" class="vn-chip-btn">Auto</button>
+            <button id="vn-btn-skip" class="vn-chip-btn">Saltar</button>
+          </div>
+        </div>
+
+        <div id="vn-choices" class="vn-choices hidden"></div>
+
+        <div class="vn-box" id="vn-box">
+          <div id="vn-speaker" class="vn-speaker">Laura</div>
+          <p id="vn-text" class="vn-text"></p>
+          <span id="vn-next-arrow" class="vn-next-arrow">▼</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== TURN-BASED RPG BATTLE SCREEN ========== -->
+    <div id="battle-overlay" class="battle-overlay hidden">
+      <div id="battle-bg" class="battle-bg"></div>
+      <div class="battle-wash"></div>
+
+      <div class="battle-top-bar">
+        <div>
+          <span id="battle-type-badge" class="battle-badge">Encuentro</span>
+          <h2 id="battle-title" class="battle-title">La Sombra de la Pared</h2>
+        </div>
+        <div id="battle-turn-info" class="battle-turn-info">Turno 1</div>
+      </div>
+
+      <div class="battle-arena">
+        <div id="battle-enemies" class="battle-enemies"></div>
+        <div id="battle-fx-layer" class="battle-fx-layer"></div>
+        <div id="battle-party-sprites" class="battle-party-sprites"></div>
+      </div>
+
+      <div class="battle-log-strip" id="battle-log">¡La batalla comienza!</div>
+
+      <div class="battle-ui">
+        <div id="battle-party-status" class="battle-party-status"></div>
+
+        <div class="battle-command-panel">
+          <div id="battle-active-actor" class="battle-active-actor">Laura</div>
+          <div id="battle-commands" class="battle-commands">
+            <button class="bcmd-btn" data-cmd="attack">⚔ Atacar</button>
+            <button class="bcmd-btn" data-cmd="skills">✦ Habilidades</button>
+            <button class="bcmd-btn" data-cmd="items">✚ Objetos</button>
+            <button class="bcmd-btn" data-cmd="pray">🕯 Orar / FE</button>
+            <button class="bcmd-btn" data-cmd="defend">🛡 Defender</button>
+            <button class="bcmd-btn" data-cmd="flee">↩ Huir</button>
+          </div>
+          <div id="battle-subpanel" class="battle-subpanel hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== MAIN PAUSE / RPG MENU MODAL ========== -->
+    <div id="menu-overlay" class="modal-overlay hidden">
+      <div class="modal-card menu-card">
+        <header class="modal-header">
+          <div>
+            <span class="modal-kicker">Cuaderno de Revelación</span>
+            <h2 id="menu-title">Estado del Grupo</h2>
+          </div>
+          <button id="btn-close-menu" class="modal-close" aria-label="Cerrar">✕</button>
+        </header>
+
+        <nav class="menu-tabs" role="tablist">
+          <button class="mtab active" data-tab="party">Grupo</button>
+          <button class="mtab" data-tab="items">Objetos</button>
+          <button class="mtab" data-tab="quests">Misiones</button>
+          <button class="mtab" data-tab="lore">Asteriscos (*)</button>
+          <button class="mtab" data-tab="achievements">Logros</button>
+          <button class="mtab" data-tab="save">Guardar / Ajustes</button>
+        </nav>
+
+        <div id="menu-body" class="menu-body"></div>
+      </div>
+    </div>
+
+    <!-- ========== ASTERISK / LORE POPUP ========== -->
+    <div id="asterisk-overlay" class="modal-overlay hidden">
+      <div class="modal-card small-card">
+        <header class="modal-header">
+          <div>
+            <span id="ast-category" class="modal-kicker">Asterisco de la Historia</span>
+            <h2 id="ast-title">* Nota</h2>
+          </div>
+          <button id="btn-close-asterisk" class="modal-close" aria-label="Cerrar">✕</button>
+        </header>
+        <div class="modal-body">
+          <p id="ast-body" class="ast-body"></p>
+          <p id="ast-source" class="ast-source"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== FAST TRAVEL / GUAGUA MODAL ========== -->
+    <div id="travel-overlay" class="modal-overlay hidden">
+      <div class="modal-card small-card">
+        <header class="modal-header">
+          <div>
+            <span class="modal-kicker">Ruta de la Guagua</span>
+            <h2>Viaje Rápido</h2>
+          </div>
+          <button id="btn-close-travel" class="modal-close" aria-label="Cerrar">✕</button>
+        </header>
+        <div id="travel-list" class="modal-body travel-list"></div>
+      </div>
+    </div>
+
+    <!-- ========== DIALOGUE LOG MODAL ========== -->
+    <div id="log-overlay" class="modal-overlay hidden">
+      <div class="modal-card small-card">
+        <header class="modal-header">
+          <div>
+            <span class="modal-kicker">Memoria</span>
+            <h2>Registro de Diálogos</h2>
+          </div>
+          <button id="btn-close-log" class="modal-close" aria-label="Cerrar">✕</button>
+        </header>
+        <div id="log-list" class="modal-body log-list"></div>
+      </div>
+    </div>
+
+    <!-- ========== ACHIEVEMENT TOAST ========== -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  </div>
+
+  <!-- Scripts (ordered, zero build step needed for GitHub Pages) -->
+  <script src="js/audio.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/portraits.js"></script>
+  <script src="js/maps.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/vn.js"></script>
+  <script src="js/battle.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
