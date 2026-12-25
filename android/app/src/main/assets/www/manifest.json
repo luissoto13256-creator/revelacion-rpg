@@ -5,7 +5,7 @@
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "landscape",
-  "background_color": "#161922",
-  "theme_color": "#231e1b",
+  "background_color": "#0f0d0c",
+  "theme_color": "#181412",
   "lang": "es"
 }
