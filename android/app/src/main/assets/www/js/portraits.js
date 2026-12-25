@@ -9,7 +9,7 @@ const PORTRAIT_IMAGES = {
   dimitri_beast: 'assets/art/portrait_dimitri_beast.png',
   narrador: 'assets/art/portrait_narrador.png',
   daniel: 'assets/art/portrait_daniel.png',
-  angel: 'assets/art/portrait_angel.png',
+  angel: 'assets/art/portrait_angel.jpg',
   anciana: 'assets/art/portrait_anciana.png',
   joven: 'assets/art/portrait_joven.png',
   embarazada: 'assets/art/portrait_embarazada.png',
