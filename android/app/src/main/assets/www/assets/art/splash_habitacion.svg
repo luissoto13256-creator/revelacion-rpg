@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#191b24"/>
+      <stop offset="55%" stop-color="#2c2b33"/>
+      <stop offset="100%" stop-color="#1b191d"/>
+    </linearGradient>
+    <radialGradient id="bulb" cx="50%" cy="24%" r="48%">
+      <stop offset="0%" stop-color="#ffefb8" stop-opacity="0.95"/>
+      <stop offset="28%" stop-color="#e3a64b" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#191b24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mirrorLight" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffdf2" stop-opacity="0.92"/>
+      <stop offset="48%" stop-color="#f2c46c" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#201a16" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#wall)"/>
+  <rect width="1280" height="720" fill="url(#bulb)"/>
+
+  <!-- Hanging yellow bulb -->
+  <line x1="640" y1="0" x2="640" y2="150" stroke="#111" stroke-width="4"/>
+  <circle cx="640" cy="166" r="18" fill="#fff0bc"/>
+
+  <!-- Wall mirror reflecting luminous faceless figure -->
+  <rect x="490" y="255" width="300" height="360" rx="18" fill="#2b2629" stroke="#9d7442" stroke-width="10"/>
+  <rect x="510" y="275" width="260" height="320" rx="10" fill="#1e222e"/>
+  <ellipse cx="640" cy="435" rx="110" ry="145" fill="url(#mirrorLight)"/>
+  <ellipse cx="640" cy="368" rx="34" ry="44" fill="#fffaf0"/>
+  <path d="M565,595 Q575,455 640,425 Q705,455 715,595 Z" fill="#fff2d2" opacity="0.9"/>
+
+  <!-- Shadow creeping across the wall -->
+  <path d="M180,720 Q160,420 260,310 Q320,250 370,360 Q410,480 420,720 Z" fill="#0d0c12" opacity="0.72"/>
+  <circle cx="290" cy="382" r="5" fill="#f5cd7c" opacity="0.8"/>
+  <circle cx="316" cy="382" r="5" fill="#f5cd7c" opacity="0.8"/>
+
+  <!-- Desk fan silhouette -->
+  <g fill="#222026">
+    <rect x="920" y="540" width="90" height="16"/>
+    <rect x="958" y="455" width="14" height="88"/>
+    <circle cx="965" cy="420" r="68" fill="none" stroke="#3c3a42" stroke-width="8"/>
+    <circle cx="965" cy="420" r="14" fill="#4f4c56"/>
+  </g>
+</svg>
