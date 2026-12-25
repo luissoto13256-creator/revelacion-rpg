@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 220" preserveAspectRatio="none">
+  <defs>
+    <filter id="wcEdge" x="-8%" y="-14%" width="116%" height="128%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.045" numOctaves="4" seed="14" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wcSoft" x="-10%" y="-18%" width="120%" height="136%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="21" result="n2"/>
+      <feDisplacementMap in="SourceGraphic" in2="n2" scale="24"/>
+    </filter>
+    <linearGradient id="parchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf3e1" stop-opacity="0.96"/>
+      <stop offset="48%" stop-color="#f2e2c4" stop-opacity="0.95"/>
+      <stop offset="85%" stop-color="#e7cfa6" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#dec194" stop-opacity="0.92"/>
+    </linearGradient>
+    <radialGradient id="bloomWarm" cx="22%" cy="35%" r="40%">
+      <stop offset="0%" stop-color="#fff8e8" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#f0d8b0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bloomOchre" cx="84%" cy="68%" r="36%">
+      <stop offset="0%" stop-color="#cf964e" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#cf964e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bloomSlate" cx="55%" cy="12%" r="34%">
+      <stop offset="0%" stop-color="#6b8094" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#6b8094" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer soft bleeding watercolor halo -->
+  <path filter="url(#wcSoft)" fill="#5e4326" fill-opacity="0.28"
+    d="M36,42 Q180,14 390,28 T780,24 Q940,18 972,58 Q992,112 964,168 Q934,206 760,196 T360,204 Q150,210 42,184 Q12,158 18,108 Q16,60 36,42 Z"/>
+
+  <!-- Main hand-painted watercolor parchment body -->
+  <path filter="url(#wcEdge)" fill="url(#parchGrad)"
+    d="M42,36 Q210,16 420,26 T805,22 Q948,22 966,64 Q980,118 958,166 Q922,198 742,190 T338,196 Q142,202 46,176 Q22,152 24,104 Q22,58 42,36 Z"/>
+
+  <!-- Translucent pigment blooms -->
+  <g filter="url(#wcEdge)">
+    <rect x="26" y="20" width="946" height="178" rx="60" fill="url(#bloomWarm)"/>
+    <rect x="26" y="20" width="946" height="178" rx="60" fill="url(#bloomOchre)"/>
+    <rect x="26" y="20" width="946" height="178" rx="60" fill="url(#bloomSlate)"/>
+  </g>
+
+  <!-- Delicate brushed gold-sepia ink rim -->
+  <path filter="url(#wcEdge)" fill="none" stroke="#9e7036" stroke-width="2.6" stroke-opacity="0.62"
+    d="M48,40 Q216,22 426,30 T804,28 Q938,28 958,68 Q970,118 950,162 Q916,192 742,184 T338,190 Q146,194 52,170 Q28,148 30,104 Q28,62 48,40 Z"/>
+
+  <!-- Subtle watercolor paint speckles -->
+  <g fill="#a37237" opacity="0.22">
+    <circle cx="88" cy="48" r="3.5"/><circle cx="912" cy="158" r="4"/>
+    <circle cx="934" cy="54" r="2.8"/><circle cx="64" cy="164" r="3"/>
+    <circle cx="760" cy="40" r="2.4"/><circle cx="240" cy="182" r="2.6"/>
+  </g>
+</svg>

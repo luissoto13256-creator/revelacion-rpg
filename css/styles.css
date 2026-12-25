@@ -1769,3 +1769,53 @@ html, body {
 .toast {
   border-radius: 24px 16px 22px 18px / 16px 22px 14px 20px;
 }
+
+/* === HAND-PAINTED WATERCOLOR DIALOGUE BANNER & NAMEPLATE === */
+.vn-box {
+  background: url('../assets/art/ui_banner_acuarela.svg') center / 100% 100% no-repeat;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 34px 44px 28px;
+  min-height: 138px;
+}
+
+.vn-speaker {
+  background: url('../assets/art/ui_speaker_acuarela.svg') center / 100% 100% no-repeat;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 9px 26px;
+  top: -24px;
+  left: 28px;
+  font-family: 'Frank Ruhl Libre', 'Cinzel', Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #ffe39e;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.72);
+}
+
+.vn-choice-btn {
+  background: url('../assets/art/ui_banner_acuarela.svg') center / 100% 100% no-repeat;
+  border: none;
+  box-shadow: none;
+  padding: 14px 30px;
+  font-family: 'Frank Ruhl Libre', 'Cormorant Garamond', Georgia, serif;
+}
+
+.vn-next-arrow {
+  right: 34px;
+  bottom: 20px;
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .vn-box {
+    padding: 22px 32px 18px;
+    min-height: 100px;
+  }
+  .vn-speaker {
+    top: -18px;
+    padding: 6px 20px;
+    font-size: 0.9rem;
+  }
+}
